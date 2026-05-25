@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEC 涡旋模拟器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>玻色-爱因斯坦凝聚涡旋模拟</h1>
+      <p class="subtitle">Bose-Einstein Condensate Vortex Simulator</p>
+    </header>
+
+    <div class="main-content">
+      <div class="simulation-area">
+        <div class="canvas-container">
+          <canvas id="becCanvas" width="600" height="600"></canvas>
+          <div class="overlay-info">
+            <div class="info-item">
+              <span class="label">涡旋数:</span>
+              <span id="vortexCount" class="value">0</span>
+            </div>
+            <div class="info-item">
+              <span class="label">得分:</span>
+              <span id="currentScore" class="value">0</span>
+            </div>
+            <div class="info-item">
+              <span class="label">时间:</span>
+              <span id="simTime" class="value">0.0s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button id="startBtn" class="btn btn-primary">开始模拟</button>
+          <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+          <button id="resetBtn" class="btn btn-danger">重置</button>
+          <button id="saveBtn" class="btn btn-success">保存记录</button>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="panel-section">
+          <h3>阱参数</h3>
+          <div class="control-group">
+          <label>
+            <span>X方向频率 (ωₓ)</span>
+            <input type="range" id="omegaX" min="0.5" max="5" step="0.1" value="1">
+            <span class="value-display" id="omegaXVal">1.0</span>
+          </label>
+          <label>
+            <span>Y方向频率 (ωᵧ)</span>
+            <input type="range" id="omegaY" min="0.5" max="5" step="0.1" value="1">
+            <span class="value-display" id="omegaYVal">1.0</span>
+          </label>
+          <label>
+            <span>相互作用强度 (g)</span>
+            <input type="range" id="interaction" min="10" max="200" step="5" value="100">
+            <span class="value-display" id="interactionVal">100</span>
+          </label>
+        </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>旋转控制</h3>
+          <div class="control-group">
+          <label>
+            <span>旋转频率 (Ω)</span>
+            <input type="range" id="rotationFreq" min="0" max="0.9" step="0.01" value="0">
+            <span class="value-display" id="rotationFreqVal">0.00</span>
+          </label>
+          <label>
+            <span>搅拌强度</span>
+            <input type="range" id="stirStrength" min="0" max="100" step="1" value="0">
+            <span class="value-display" id="stirStrengthVal">0</span>
+          </label>
+        </div>
+          <p class="hint">提示：在画布上拖动鼠标来搅拌凝聚体</p>
+        </div>
+
+        <div class="panel-section">
+          <h3>显示设置</h3>
+          <div class="control-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="showPhase" checked>
+            <span>显示相位</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="showVortices" checked>
+            <span>标记涡旋</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="showDensity" checked>
+            <span>显示密度</span>
+          </label>
+        </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>物理量</h3>
+          <div class="physics-stats">
+            <div class="stat-row">
+              <span>总能量:</span>
+              <span id="totalEnergy">0.00</span>
+            </div>
+            <div class="stat-row">
+              <span>角动量:</span>
+              <span id="angularMomentum">0.00</span>
+            </div>
+            <div class="stat-row">
+              <span>凝聚分数:</span>
+              <span id="condensateFraction">1.00</span>
+            </div>
+            <div class="stat-row">
+              <span>正涡旋:</span>
+              <span id="positiveVortices">0</span>
+            </div>
+            <div class="stat-row">
+              <span>负涡旋:</span>
+              <span id="negativeVortices">0</span>
+            </div>
+            <div class="stat-row">
+              <span>再连接:</span>
+              <span id="reconnections">0</span>
+            </div>
+            <div class="stat-row">
+              <span>湮灭事件:</span>
+              <span id="annihilations">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>得分规则</h3>
+          <ul class="rules">
+            <li>🎯 目标：控制涡旋数量达到目标值</li>
+            <li>⭐ 涡旋数越接近目标，得分越高</li>
+            <li>🔄 旋转阱可以产生涡旋</li>
+            <li>⚡ 快速旋转会产生更多涡旋</li>
+          </ul>
+          <div class="target-info">
+            <span>目标涡旋数: <strong id="targetVortices">5</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="high-scores">
+      <h3>🏆 排行榜</h3>
+      <div id="highScoresList" class="scores-list">
+        <p class="loading">加载中...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="vortex_tracker.js"></script>
+  <script src="physics.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

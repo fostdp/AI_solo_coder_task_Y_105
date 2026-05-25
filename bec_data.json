@@ -1,0 +1,93 @@
+{
+  "configs": [
+    {
+      "id": 1779103558006,
+      "name": "test_config_1779103557964",
+      "omega_x": 1,
+      "omega_y": 1,
+      "omega_z": 1,
+      "rotation_freq": 0.5,
+      "interaction_strength": 100,
+      "temperature": 0,
+      "created_at": "2026-05-18T11:25:58.006Z"
+    },
+    {
+      "id": 1779103483190,
+      "name": "test_config_1779103483139",
+      "omega_x": 1,
+      "omega_y": 1,
+      "omega_z": 1,
+      "rotation_freq": 0.5,
+      "interaction_strength": 100,
+      "temperature": 0,
+      "created_at": "2026-05-18T11:24:43.190Z"
+    }
+  ],
+  "vortexRecords": [
+    {
+      "id": 1779103483199.0469,
+      "config_id": 1779103483190,
+      "timestamp": 10,
+      "vortex_count": 4,
+      "vortex_positions": [
+        {
+          "x": 5,
+          "y": 5,
+          "charge": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "charge": 1
+        },
+        {
+          "x": 7.5,
+          "y": 12,
+          "charge": -1
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "charge": 1
+        }
+      ],
+      "total_energy": 123.45,
+      "angular_momentum": 67.89,
+      "score": 850,
+      "created_at": "2026-05-18T11:24:43.199Z"
+    },
+    {
+      "id": 1779103558015.1694,
+      "config_id": 1779103558006,
+      "timestamp": 10,
+      "vortex_count": 4,
+      "vortex_positions": [
+        {
+          "x": 5,
+          "y": 5,
+          "charge": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "charge": 1
+        },
+        {
+          "x": 7.5,
+          "y": 12,
+          "charge": -1
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "charge": 1
+        }
+      ],
+      "total_energy": 123.45,
+      "angular_momentum": 67.89,
+      "score": 850,
+      "created_at": "2026-05-18T11:25:58.015Z"
+    }
+  ],
+  "highScores": []
+}
